@@ -12,6 +12,15 @@ These are custom Inputs, Outputs, and Controllers created for `Mycodo <https://g
 
 These modules can be imported from the Configuration submenus titled Inputs, Outputs, and Controllers.
 
+HOPCORE Neon Dashboard
+======================
+
+This fork adds a functional smart-hydroponics interface for Mycodo 8.17+. It includes custom dashboard widgets for measurements, on/off outputs, a live camera, and a responsive header, together with an optional global dark-neon theme.
+
+The widgets use Mycodo's authenticated measurement, output, camera, permission, and GridStack layout systems. Details and installation instructions are available in `custom_widgets/HOPCORE Neon Dashboard/ <custom_widgets/HOPCORE%20Neon%20Dashboard/>`__.
+
+The global CSS theme is available in `custom_themes/HOPCORE Neon/ <custom_themes/HOPCORE%20Neon/>`__.
+
 --------------
 
 Custom Inputs
