@@ -1,0 +1,550 @@
+/* HOPCORE Neon for Mycodo 8.17+
+ * Paste this file into Configure > General > Custom CSS.
+ * The theme changes presentation only; Mycodo remains responsible for
+ * authentication, measurements, output commands, camera access, and layout.
+ */
+
+:root {
+  --hop-bg: #050b14;
+  --hop-bg-soft: #091424;
+  --hop-panel: rgba(11, 25, 42, 0.92);
+  --hop-panel-strong: #0d1c30;
+  --hop-border: rgba(126, 249, 255, 0.15);
+  --hop-text: #eafcff;
+  --hop-muted: #8aa4b7;
+  --hop-cyan: #39f4e6;
+  --hop-blue: #4bb3ff;
+  --hop-violet: #ac7bff;
+  --hop-green: #56f39a;
+  --hop-yellow: #ffd45c;
+  --hop-red: #ff607e;
+  --hop-radius: 18px;
+  --hop-shadow: 0 18px 50px rgba(0, 0, 0, 0.34);
+}
+
+html,
+body {
+  min-height: 100%;
+  color: var(--hop-text) !important;
+  background:
+    radial-gradient(circle at 12% -10%, rgba(57, 244, 230, 0.10), transparent 34rem),
+    radial-gradient(circle at 94% 6%, rgba(172, 123, 255, 0.10), transparent 30rem),
+    var(--hop-bg) !important;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+a {
+  color: var(--hop-cyan);
+}
+
+a:hover,
+a:focus {
+  color: #a7fff8;
+}
+
+#nav-respond,
+.navbar.bg-dark,
+.navbar.bg-light {
+  border-bottom: 1px solid var(--hop-border);
+  background: rgba(5, 11, 20, 0.90) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
+}
+
+.navbar-brand,
+.navbar-nav .nav-link {
+  color: var(--hop-text) !important;
+}
+
+.navbar-brand {
+  letter-spacing: 0.04em;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .active > .nav-link {
+  color: var(--hop-cyan) !important;
+}
+
+.dropdown-menu {
+  border: 1px solid var(--hop-border);
+  border-radius: 14px;
+  background: rgba(9, 20, 36, 0.98);
+  box-shadow: var(--hop-shadow);
+}
+
+.dropdown-item {
+  color: var(--hop-text);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus,
+.dropdown-item.active {
+  color: #021413;
+  background: var(--hop-cyan);
+}
+
+.grid-stack {
+  min-height: 52vh;
+}
+
+.widget-outer {
+  overflow: hidden;
+  border: 1px solid var(--hop-border) !important;
+  border-radius: var(--hop-radius) !important;
+  color: var(--hop-text);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.025), transparent 42%),
+    var(--hop-panel) !important;
+  box-shadow: var(--hop-shadow), inset 0 1px rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(16px);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.grid-stack-item:hover .widget-outer {
+  border-color: rgba(57, 244, 230, 0.38) !important;
+  box-shadow: 0 20px 58px rgba(0, 0, 0, 0.38), 0 0 25px rgba(57, 244, 230, 0.06);
+}
+
+.widget-heading {
+  min-height: 48px;
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.widget-title {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--hop-text);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.widget-drag-handle,
+.widget-settings .btn {
+  color: var(--hop-muted) !important;
+}
+
+.widget-drag-handle {
+  cursor: grab;
+  touch-action: none;
+}
+
+.widget-drag-handle:active {
+  cursor: grabbing;
+}
+
+.widget-drag-icon,
+.widget-cog-icon {
+  font-size: 1rem !important;
+}
+
+.ui-resizable-handle::after {
+  content: "";
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid rgba(57, 244, 230, 0.55);
+  border-bottom: 2px solid rgba(57, 244, 230, 0.55);
+  border-radius: 0 0 3px 0;
+}
+
+.card,
+.jumbotron,
+.modal-content,
+.list-group-item,
+.table,
+.table td,
+.table th {
+  color: var(--hop-text);
+  border-color: var(--hop-border) !important;
+  background: var(--hop-panel-strong) !important;
+}
+
+.modal-content {
+  border: 1px solid rgba(57, 244, 230, 0.22);
+  border-radius: var(--hop-radius);
+  box-shadow: var(--hop-shadow);
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--hop-border);
+}
+
+.form-control,
+.custom-select,
+.bootstrap-select > .dropdown-toggle,
+textarea,
+select,
+input[type="text"],
+input[type="number"] {
+  color: var(--hop-text) !important;
+  border: 1px solid rgba(138, 164, 183, 0.28) !important;
+  border-radius: 10px !important;
+  background: rgba(3, 12, 22, 0.78) !important;
+}
+
+.form-control:focus,
+.custom-select:focus,
+textarea:focus,
+select:focus,
+input:focus {
+  border-color: var(--hop-cyan) !important;
+  box-shadow: 0 0 0 0.2rem rgba(57, 244, 230, 0.12) !important;
+}
+
+.btn {
+  border-radius: 10px;
+}
+
+.btn-primary {
+  color: #001a18 !important;
+  border-color: var(--hop-cyan) !important;
+  background: linear-gradient(135deg, var(--hop-cyan), #27bdff) !important;
+  box-shadow: 0 8px 24px rgba(57, 244, 230, 0.16);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  filter: brightness(1.08);
+}
+
+.btn-danger {
+  border-color: var(--hop-red) !important;
+  background: rgba(255, 96, 126, 0.15) !important;
+}
+
+.alert {
+  border-width: 1px;
+  border-radius: 14px;
+  color: var(--hop-text);
+  background: var(--hop-panel-strong);
+}
+
+.entry-break,
+hr {
+  border-color: var(--hop-border);
+}
+
+.highcharts-background {
+  fill: transparent;
+}
+
+.hopcore-neon-card {
+  --hop-accent: var(--hop-cyan);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  min-height: 0;
+  padding: 0.85rem 1rem 0.95rem;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 92% 4%, color-mix(in srgb, var(--hop-accent) 17%, transparent), transparent 45%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.018), transparent);
+}
+
+.hopcore-neon-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  opacity: 0.9;
+  background: linear-gradient(90deg, transparent, var(--hop-accent), transparent);
+  box-shadow: 0 0 18px var(--hop-accent);
+}
+
+.hopcore-card-top,
+.hopcore-card-footer,
+.hopcore-output-main,
+.hopcore-output-actions,
+.hopcore-header-main,
+.hopcore-header-links {
+  display: flex;
+  align-items: center;
+}
+
+.hopcore-card-top {
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.hopcore-icon {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--hop-accent) 38%, transparent);
+  border-radius: 14px;
+  color: var(--hop-accent);
+  background: color-mix(in srgb, var(--hop-accent) 10%, transparent);
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--hop-accent) 8%, transparent);
+}
+
+.hopcore-icon i {
+  font-size: 1.25rem;
+}
+
+.hopcore-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid rgba(138, 164, 183, 0.22);
+  border-radius: 999px;
+  color: var(--hop-muted);
+  background: rgba(0, 0, 0, 0.16);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.hopcore-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--hop-muted);
+  box-shadow: 0 0 8px currentColor;
+}
+
+.hopcore-value-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  min-height: 0;
+  margin: auto 0;
+  overflow: hidden;
+}
+
+.hopcore-value {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--hop-text);
+  font-size: clamp(2rem, 4.6vw, 4.35rem);
+  font-weight: 760;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  text-overflow: ellipsis;
+  text-shadow: 0 0 28px color-mix(in srgb, var(--hop-accent) 23%, transparent);
+  white-space: nowrap;
+}
+
+.hopcore-unit {
+  margin-left: 0.35rem;
+  color: var(--hop-accent);
+  font-size: clamp(0.9rem, 1.6vw, 1.35rem);
+  font-weight: 720;
+}
+
+.hopcore-card-footer {
+  justify-content: space-between;
+  gap: 0.7rem;
+  color: var(--hop-muted);
+  font-size: 0.74rem;
+}
+
+.hopcore-card-footer a {
+  color: var(--hop-accent);
+  font-weight: 700;
+}
+
+.hopcore-range {
+  height: 4px;
+  margin: 0.55rem 0 0.7rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(138, 164, 183, 0.16);
+}
+
+.hopcore-range-fill {
+  width: 50%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--hop-accent);
+  box-shadow: 0 0 12px var(--hop-accent);
+  transition: width 260ms ease, background 260ms ease;
+}
+
+.hopcore-neon-card.is-ok .hopcore-status {
+  color: var(--hop-green);
+  border-color: rgba(86, 243, 154, 0.26);
+}
+
+.hopcore-neon-card.is-warning .hopcore-status {
+  color: var(--hop-yellow);
+  border-color: rgba(255, 212, 92, 0.28);
+}
+
+.hopcore-neon-card.is-alert .hopcore-status {
+  color: var(--hop-red);
+  border-color: rgba(255, 96, 126, 0.32);
+  animation: hopcore-alert-pulse 1.8s ease-in-out infinite;
+}
+
+.hopcore-neon-card.is-offline .hopcore-status {
+  color: var(--hop-muted);
+}
+
+.hopcore-output-card {
+  justify-content: space-around;
+}
+
+.hopcore-output-main {
+  justify-content: center;
+  gap: 1rem;
+}
+
+.hopcore-output-state {
+  color: var(--hop-text);
+  font-size: clamp(1.55rem, 3.3vw, 2.65rem);
+  font-weight: 760;
+}
+
+.hopcore-output-actions {
+  justify-content: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.hopcore-output-actions .btn {
+  min-width: 92px;
+  border: 1px solid rgba(138, 164, 183, 0.28);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.hopcore-output-actions .hopcore-on {
+  color: #041910;
+  border-color: var(--hop-green);
+  background: var(--hop-green);
+}
+
+.hopcore-output-actions .hopcore-off {
+  color: var(--hop-text);
+  border-color: rgba(255, 96, 126, 0.42);
+  background: rgba(255, 96, 126, 0.10);
+}
+
+.hopcore-header-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+}
+
+.hopcore-header-main {
+  min-width: 0;
+  gap: 0.85rem;
+}
+
+.hopcore-brand-mark {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(57, 244, 230, 0.4);
+  border-radius: 14px;
+  color: var(--hop-cyan);
+  background: rgba(57, 244, 230, 0.08);
+  box-shadow: 0 0 25px rgba(57, 244, 230, 0.12);
+}
+
+.hopcore-brand-copy {
+  min-width: 0;
+}
+
+.hopcore-brand-copy strong,
+.hopcore-brand-copy span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hopcore-brand-copy strong {
+  font-size: 1.05rem;
+  letter-spacing: 0.05em;
+}
+
+.hopcore-brand-copy span {
+  color: var(--hop-muted);
+  font-size: 0.75rem;
+}
+
+.hopcore-header-links {
+  justify-content: flex-end;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.hopcore-quick-link {
+  padding: 0.42rem 0.65rem;
+  border: 1px solid rgba(138, 164, 183, 0.18);
+  border-radius: 9px;
+  color: var(--hop-muted);
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.hopcore-quick-link:hover {
+  color: var(--hop-cyan);
+  border-color: rgba(57, 244, 230, 0.32);
+  text-decoration: none;
+}
+
+@keyframes hopcore-alert-pulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(255, 96, 126, 0); }
+  50% { box-shadow: 0 0 22px rgba(255, 96, 126, 0.14); }
+}
+
+@media (max-width: 768px) {
+  .hopcore-header-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hopcore-header-links {
+    justify-content: flex-start;
+  }
+
+  .hopcore-value {
+    font-size: clamp(2rem, 14vw, 3.4rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
